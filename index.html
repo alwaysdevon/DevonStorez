@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devonn Storez – Start</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%;font-family:'Poppins',sans-serif;}
+
+    /* ------------ HERO ------------ */
+    .hero{
+      background:url('https://files.catbox.moe/2xm1rt.jpg''') center/cover no-repeat;
+      min-height:100%;
+      display:flex;align-items:center;justify-content:center;
+      text-align:center;color:#fff;position:relative;
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background:rgba(0,0,0,.55);backdrop-filter:blur(2px);
+    }
+    .hero-content{position:relative;z-index:1;max-width:90%;}
+
+    /* ------------ TYPO ------------ */
+    .title-big {font-size:clamp(32px,7vw,72px);font-weight:700;margin-bottom:12px;}
+    .title-sm  {font-size:clamp(18px,4.5vw,32px);font-weight:400;margin-bottom:12px;}
+    .info-text {font-size:clamp(14px,3.5vw,24px);font-weight:400;margin-bottom:12px;}
+
+    /* span default */
+    h1 span,h2 span,p span{display:inline-block;opacity:0;white-space:pre;}
+
+    /* kiri / kanan */
+    .ltr{animation:slideLeft .8s forwards; animation-delay:var(--d);}
+    .rtl{animation:slideRight .8s forwards;animation-delay:var(--d);}
+    @keyframes slideLeft  {from{transform:translateX(-40px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+    @keyframes slideRight {from{transform:translateX( 40px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+    /* atas / bawah */
+    .ttb{animation:slideTop .6s forwards;  animation-delay:var(--d);}
+    .btt{animation:slideBottom .6s forwards;animation-delay:var(--d);}
+    @keyframes slideTop    {from{transform:translateY(-40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    @keyframes slideBottom {from{transform:translateY( 40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+
+    /* ------------ BUTTON ------------ */
+    .btn-start{
+      display:inline-block;padding:12px 36px;font-size:16px;font-weight:600;
+      background:#fff;color:#000;border-radius:10px;border:2px solid transparent;
+      box-shadow:0 4px 10px rgba(0,0,0,.4);
+      opacity:0;transform:translateY(40px);
+      animation:btnUp .7s forwards; /* delay via JS */
+      text-decoration:none;
+    }
+    @keyframes btnUp{to{opacity:1;transform:translateY(0);}}
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <!-- INTRO 1 -->
+      <h2 class="title-sm anim-lr intro-1">Halo, Perkenalkan Saya Adalah</h2>
+      <!-- INTRO 2 -->
+      <h1 class="title-big anim-lr intro-2">DEVON STOREZ</h1>
+
+      <!-- SUBJUDUL -->
+      <p class="info-text anim-tb">Selamat Datang Di Website Saya</p>
+      <p class="info-text anim-tb">Pilih Start Untuk Melanjutkan</p>
+
+      <!-- TOMBOL -->
+      <a href="https://superb-stardust-e77127.netlify.app/" class="btn-start">Start</a>
+    </div>
+  </section>
+
+  <script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    /* konfigurasi timing */
+    const introStep = 0.1;  // spasi antar huruf intro
+    const introDur  = 0.8;  // durasi keyframe intro
+    const step      = 0.05; // spasi antar huruf teks lain
+    const dur       = 0.6;  // durasi keyframe teks lain
+    const gap       = 0.5;  // jeda antar kalimat
+    let   t = 0;            // penanda waktu global
+
+    /* fungsi pecah huruf jadi span + set delay */
+    function splitText(el, evenCls, oddCls, baseDelay, charStep, kfDur){
+      const txt = el.textContent;
+      el.textContent='';
+      let count = 0;
+      [...txt].forEach(ch=>{
+        const span=document.createElement('span');
+        span.innerHTML = (ch===' ') ? '&nbsp;' : ch;
+        if(ch===' '){
+          span.style.opacity='1';
+        }else{
+          span.className = (count%2===0)?evenCls:oddCls;
+          span.style.setProperty('--d',(baseDelay + count*charStep)+'s');
+          count++;
+        }
+        el.appendChild(span);
+      });
+      return count;
+    }
+
+    /* --- kalimat 1 --- */
+    const intro1 = document.querySelector('.intro-1');
+    const len1   = splitText(intro1,'ltr','rtl',t,introStep,introDur);
+    t += (len1-1)*introStep + introDur + gap;
+
+    /* --- kalimat 2 (mulai setelah kalimat 1) --- */
+    const intro2 = document.querySelector('.intro-2');
+    const len2   = splitText(intro2,'ltr','rtl',t,introStep,introDur);
+    t += (len2-1)*introStep + introDur + gap;
+
+    /* --- kalimat info --- */
+    document.querySelectorAll('.anim-tb').forEach(el=>{
+      const len = splitText(el,'ttb','btt',t,step,dur);
+      t += (len-1)*step + dur + gap;
+    });
+
+    /* --- tombol --- */
+    document.querySelector('.btn-start').style.animationDelay = t + 's';
+  });
+  </script>
+</body>
+</html>
+
+
+ini depan nya
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVON STOREZ</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      font-family:monospace;
+      background:url('https://files.catbox.moe/2xm1rt.jpg'') center/cover no-repeat;
+      animation:bgLightDark 2s infinite alternate;
+      min-height:100vh;
+      color:white;
+    }
+    @keyframes bgLightDark{
+      0%{filter:brightness(1);transform-origin:top left;}
+      100%{filter:brightness(0.7);transform-origin:top right;}
+    }
+
+    .container{text-align:center;padding:40px 20px;}
+
+    /* ---------- LOGO ---------- */
+    .logo{
+      width:100px;height:100px;border-radius:50%;
+      margin:0 auto 10px;
+      opacity:0;                /* penting agar animasi terlihat */
+      animation:slideDown 1s ease forwards;
+    }
+
+    /* ---------- JUDUL ---------- */
+    h2,h3{margin:5px 0;opacity:0;}
+    h2{
+      animation:slideDown 1s ease forwards;
+      animation-delay:.4s;      /* muncul setelah logo */
+    }
+    h3{
+      animation:slideDown 1s ease forwards;
+      animation-delay:.7s;      /* muncul setelah h2 */
+    }
+
+    /* ---------- IKON SOSMED ---------- */
+    .social-icons{
+      display:flex;justify-content:center;gap:20px;
+      margin:20px 0 30px;
+      opacity:0;
+      animation:slideDown 1s ease forwards;
+      animation-delay:1s;       /* muncul setelah judul */
+    }
+    .social-icons img{width:32px;height:32px;}
+
+    /* ---------- TOMBOL ---------- */
+    .buttons{display:flex;flex-direction:column;align-items:center;}
+
+    .button{
+      background:#e5e5e5;color:black;
+      margin:10px;width:90%;max-width:400px;
+      padding:15px 20px;border-radius:20px;
+      display:flex;align-items:center;gap:10px;
+      font-size:14px;text-align:left;
+      border:2px solid black;text-decoration:none;
+      opacity:0;transform:translateY(50px);
+      animation:slideUp .8s forwards;
+    }
+
+.button img{
+  width:32px;
+  height:32px;
+  flex-shrink:0;
+  border-radius:50%; /* ⬅️ kunci agar bulat */
+  object-fit:cover;  /* isi penuh lingkaran tanpa stretch */
+}
+
+
+    /* ---------- KEYFRAMES ---------- */
+    @keyframes slideDown{
+      0%{opacity:0;transform:translateY(-50px);}
+      100%{opacity:1;transform:translateY(0);}
+    }
+    @keyframes slideUp{
+      to{opacity:1;transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGO -->
+    <img src="https://files.catbox.moe/c31iwk.jpg" alt="Devon Storez" class="logo" />
+
+    <!-- JUDUL -->
+    <h2>Devon Storez</h2>
+    <h3>INFO SEPUTAR DEVON STOREZ</h3>
+
+    <!-- IKON SOSMED -->
+    <div class="social-icons">
+      <a href="https://wa.me/6283862578827"><img src="https://files.catbox.moe/c31iwk.jpg" alt="WA" /></a>
+      <a href="https://"><img src="https://files.catbox.moe/c31iwk.jpg" alt="IG" /></a>
+      <a href="https://www.youtube.com/@devonoffiicial"><img src="https://www.youtube.com/@devonoffiicial" alt="YT" /></a>
+    </div>
+
+    <!-- DAFTAR TOMBOL -->
+    <div class="buttons">
+<a href="https://whatsapp.com/channel/0029Vb3VHdS42DcWg5BeTP2S" class="button" style="animation-delay: 2s;"><img src="https://files.catbox.moe/c31iwk.jpg" alt="DL" /> Channel WhatsApp Devon Storez</a>
+      <a href="https://chat.whatsapp.com/LEKCgxQyjhXLGKSR6NoVoM?mode=ac_t" class="button" style="animation-delay: 2.5s;"><img src="https://files.catbox.moe/c31iwk.jpg" alt="DL" /> GC¹ DEVON STOREZ</a>
+      <a href="https://chat.whatsapp.com/KELvgqLZiPgFh6mAcJIVYf?mode=ac_t" class="button" style="animation-delay: 3s;"><img src="https://files.catbox.moe/c31iwk.jpg" alt="DL" /> GC² DEVON STOREZ</a>
+    </div>
+  </div>
+</body>
+</html>
+
+
+itu lanjutannya biar kya linktree
